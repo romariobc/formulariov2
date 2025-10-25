@@ -1,0 +1,64 @@
+@model FormularioIdentificacao.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-container">
+    <div class="auth-box">
+        <div class="auth-header">
+            <h1>Login</h1>
+            <p>Entre com suas credenciais</p>
+        </div>
+
+        <form asp-action="Login" asp-controller="Usuario" method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="Digite seu email" required />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Senha" class="form-label">Senha</label>
+                <input asp-for="Senha" type="password" class="form-control" placeholder="Digite sua senha" required />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+            </div>
+
+            <div class="form-group form-check">
+                <input asp-for="LembrarMe" type="checkbox" class="form-check-input" id="lembrarMe" />
+                <label class="form-check-label" for="lembrarMe">Lembrar-me</label>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Não tem uma conta? <a href="/Usuario/Cadastro">Cadastre-se aqui</a></p>
+            </div>
+        </form>
+    </div>
+
+    <div class="auth-image">
+        <div class="image-content">
+            <h2>Bem-vindo!</h2>
+            <p>Sistema de Identificação e Cadastro de Usuários</p>
+            <div class="features">
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Seguro e Confiável</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Validação de Documentos</span>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">✓</span>
+                    <span>Fácil e Rápido</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

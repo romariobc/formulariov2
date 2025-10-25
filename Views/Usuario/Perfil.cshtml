@@ -1,0 +1,109 @@
+@model FormularioIdentificacao.Models.Usuario
+
+@{
+    ViewData["Title"] = "Perfil";
+}
+
+<div class="perfil-container">
+    <div class="perfil-header">
+        <h1>Perfil do Usuário</h1>
+        <a href="/Usuario/Logout" class="btn btn-secondary">Sair</a>
+    </div>
+
+    <div class="perfil-content">
+        <div class="perfil-card">
+            <h2>Dados Pessoais</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Nome Completo:</span>
+                    <span class="info-value">@Model.NomeCompleto</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CPF:</span>
+                    <span class="info-value">@Model.CPF</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">RG:</span>
+                    <span class="info-value">@Model.RG</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Data de Nascimento:</span>
+                    <span class="info-value">@Model.DataNascimento.ToString("dd/MM/yyyy")</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Idade:</span>
+                    <span class="info-value">@Model.CalcularIdade() anos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="perfil-card">
+            <h2>Contato</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">@Model.Email</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Telefone:</span>
+                    <span class="info-value">@Model.Telefone</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="perfil-card">
+            <h2>Endereço</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Endereço:</span>
+                    <span class="info-value">@Model.Endereco</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Cidade:</span>
+                    <span class="info-value">@Model.Cidade</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Estado:</span>
+                    <span class="info-value">@Model.Estado</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CEP:</span>
+                    <span class="info-value">@Model.CEP</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="perfil-card">
+            <h2>Informações da Conta</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Data de Cadastro:</span>
+                    <span class="info-value">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Último Acesso:</span>
+                    <span class="info-value">
+                        @(Model.UltimoAcesso.HasValue ? Model.UltimoAcesso.Value.ToString("dd/MM/yyyy HH:mm") : "Primeiro acesso")
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value status-badge @(Model.Ativo ? "status-active" : "status-inactive")">
+                        @(Model.Ativo ? "Ativo" : "Inativo")
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Identificação Validada:</span>
+                    <span class="info-value status-badge @(Model.ValidarIdentificacao() ? "status-active" : "status-inactive")">
+                        @(Model.ValidarIdentificacao() ? "Sim" : "Não")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="perfil-actions">
+            <button class="btn btn-primary">Editar Perfil</button>
+            <a href="/Usuario/VerificarIdentificacao?usuarioId=@Model.Id" class="btn btn-secondary">Ver Identificações</a>
+        </div>
+    </div>
+</div>
